@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G. R. Yogesh - Robotics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, a researcher who also builds hardware
+   IDEA: a lab bench - every section behaves like an instrument you can touch
+   PICTURE: a live cloth sheet (the subject of his thesis) the visitor can grab and pull
+   COLOUR and TYPE: cool white / deep graphite, one electric blue, one coral spark; Space Grotesk + Inter
+   LAYOUT: full-bleed hero with the cloth, then research, projects grid with filters, timeline, resume sheet, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0b0e14);--panel:light-dark(#ffffff,#131824);--ink:light-dark(#0e1420,#e8ecf3);
+--mute:light-dark(#4f5a6b,#9aa5b8);--line:light-dark(#dde2ea,#232b3b);--blue:light-dark(#2343e8,#7b93ff);
+--blue-bg:light-dark(#e6ebff,#18204a);--coral:light-dark(#d9411e,#ff7a59);--hero:light-dark(#0f1626,#070a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px}
+a{color:var(--blue)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lede{color:var(--mute);max-width:62ch;margin:12px 0 0}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--hero) 92%,transparent);backdrop-filter:blur(8px);color:#e8ecf3}
+nav .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .me{font-family:"Space Grotesk";font-weight:700;margin-right:auto;color:#fff;text-decoration:none;font-size:18px}
+nav a.l{color:#c9d2e3;text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px}
+nav a.l:hover,nav a.l:focus-visible{background:#ffffff1a;color:#fff}
+/* hero */
+.hero{background:var(--hero);color:#eef2f8;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.hero h1{font-size:clamp(44px,6.5vw,76px)}
+.hero .role{font-size:clamp(18px,2vw,22px);color:#c9d2e3;margin:16px 0 0;max-width:34ch}
+.hero .role b{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.p{background:#7b93ff;color:#08102e}.btn.p:hover{background:#9aadff}
+.btn.g{border-color:#ffffff40;color:#fff;background:transparent}.btn.g:hover{background:#ffffff14}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.links{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;gap:8px;color:#c9d2e3;text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid #ffffff26;border-radius:10px}
+.links a:hover{color:#fff;border-color:#ffffff66}
+.links svg{width:18px;height:18px}
+.fig{position:relative;height:clamp(320px,38vw,460px);border-radius:20px;background:radial-gradient(120% 90% at 30% 0%,#1d2a4a 0%,#0c1220 70%);border:1px solid #ffffff14;overflow:hidden;touch-action:none;cursor:grab}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .cap{position:absolute;left:16px;bottom:14px;right:16px;font-size:13px;color:#aeb9cf;pointer-events:none}
+.fig .cap b{color:#ff9a7f;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff1a;border-top:1px solid #ffffff1a}
+.stats div{background:var(--hero);padding:20px max(2vw,14px)}
+.stats b{display:block;font:700 clamp(20px,2.4vw,28px) "Space Grotesk";color:#fff}
+.stats span{color:#aeb9cf;font-size:14px}
+/* interests */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{padding:9px 14px;border-radius:999px;background:var(--blue-bg);color:var(--ink);font-size:15px;font-weight:500}
+/* featured research */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card .where{color:var(--mute);font-size:14px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.card li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.ill{height:120px;border-radius:12px;background:var(--blue-bg);display:grid;place-items:center;overflow:hidden}
+.ill svg{width:100%;height:100%}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+.pj{text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.pj:hover{transform:translateY(-3px);border-color:var(--blue)}
+.pj .k{font-size:13px;color:var(--coral);font-weight:600}
+.pj p{margin:0;color:var(--mute);font-size:15px}
+.pj .more{margin-top:auto;font-size:14px;color:var(--blue);font-weight:600}
+dialog{max-width:640px;width:calc(100% - 32px);border:0;border-radius:20px;padding:0;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#05070cb3}
+dialog .in{padding:28px}
+dialog ul{padding-left:18px;color:var(--mute)}
+dialog .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+/* timeline */
+.tl{margin-top:32px;display:grid;gap:0}
+.ev{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.ev .when{font:600 15px "Space Grotesk";color:var(--blue);white-space:nowrap}
+.ev .what h3{margin-bottom:4px}
+.ev .org{color:var(--mute);font-size:15px}
+.ev ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--coral);color:#fff;margin-left:8px;vertical-align:middle}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.skills .card h3{font-size:17px}
+.skills p{margin:0;color:var(--mute);font-size:15px}
+/* resume */
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.sheet{margin-top:20px;background:#fff;color:#111;border-radius:6px;box-shadow:0 20px 50px #0a102033;padding:clamp(22px,4vw,48px);max-width:900px;font-size:14.5px;line-height:1.5}
+.sheet h3{font-size:24px;color:#111}.sheet h4{font:700 13px Inter;color:#2343e8;margin:18px 0 6px;border-bottom:1px solid #d6dbe4;padding-bottom:4px;text-transform:none;letter-spacing:.02em}
+.sheet .sub{color:#444}.sheet ul{margin:4px 0;padding-left:18px}.sheet li{margin:2px 0}
+.sheet .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.sheet .row span:last-child{font-weight:400;color:#555;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+/* contact */
+.contact{background:var(--hero);color:#eef2f8}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{color:#fff}.contact p{color:#c9d2e3}
+.cbox{display:grid;gap:10px}
+.cbox a,.cbox button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:12px;border:1px solid #ffffff26;color:#fff;text-decoration:none;background:#ffffff08;font:500 15px Inter;cursor:pointer;text-align:left}
+.cbox a:hover,.cbox button:hover{background:#ffffff14}
+.cbox small{color:#aeb9cf;font-size:13px;overflow-wrap:anywhere}
+footer{background:var(--hero);color:#8792a8;font-size:13px;padding:18px max(5vw,16px);border-top:1px solid #ffffff14;text-align:center}
+.reveal{opacity:1}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ev{grid-template-columns:minmax(0,1fr);gap:6px}nav a.l{padding:8px 7px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.pj{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+<a class="me" href="#top">G. R. Yogesh</a>
+<a class="l" href="#research">Research</a><a class="l" href="#projects">Projects</a><a class="l" href="#experience">Experience</a><a class="l" href="#resume">Resume</a><a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<div>
+<h1>G. R. Yogesh</h1>
+<p class="role">Robotics researcher building robots that <b>learn the physics</b> of what they touch: deformable manipulation, learned world models and legged locomotion.</p>
+<p class="role" style="font-size:16px;margin-top:10px">Dual Degree, B.Tech Mechanical + M.Tech Robotics, IIT Madras. Master's thesis at PEARL Lab, TU Darmstadt (2027). Open to full-time robotics roles from 2027.</p>
+<div class="cta">
+<a class="btn p" href="#resume">View resume</a>
+<a class="btn g" href="#projects">See projects</a>
+</div>
+<div class="links" id="hlinks"></div>
+</div>
+<div class="fig" id="clothBox" aria-label="Interactive cloth simulation. Drag to pull the sheet." role="img">
+<canvas id="cloth"></canvas>
+<p class="cap"><b>Grab the cloth.</b> A mass-spring sheet, the kind of deformable object my thesis teaches robots to predict.</p>
+</div>
+</div>
+<div class="stats">
+<div><b>1st</b><span>robot-guided museum in India, navigation lead</span></div>
+<div><b>3 labs</b><span>IIT Madras, IISc, TU Darmstadt</span></div>
+<div><b>800 kg</b><span>battery handling system at OLA Electric</span></div>
+<div><b>8.24</b><span>CGPA, IIT Madras</span></div>
+</div>
+</header>
+
+<section class="band" id="about"><div class="wrap reveal">
+<h2>What I work on</h2>
+<p class="lede">I like problems where learning meets physics. My research puts structure from mechanics (energy, Lagrangians, physics-informed losses) inside neural networks so robots generalise with less data, and I test ideas on real hardware: a 5.5 ft tour guide robot, an ABB arm, a Franka, and a battery handling machine on an EV factory floor.</p>
+<div class="chips" id="chips"></div>
+</div></section>
+
+<section class="band" id="research" style="padding-top:0"><div class="wrap reveal">
+<h2>Research highlights</h2>
+<p class="lede">Three threads I keep pulling on.</p>
+<div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band" id="projects" style="background:var(--panel)"><div class="wrap reveal">
+<h2>Projects</h2>
+<p class="lede">Filter by area, then open any card for the details.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div class="in"><button class="x" id="dlgX" aria-label="Close">&times;</button><p class="k" id="dlgK" style="color:var(--coral);font-weight:600;margin:0"></p><h3 id="dlgT" style="font-size:26px;margin:6px 0"></h3><p id="dlgW" style="color:var(--mute);margin:0"></p><ul id="dlgL"></ul><div class="tags" id="dlgTags"></div><p id="dlgA" style="margin:16px 0 0"></p></div></dialog>
+
+<section class="band" id="experience"><div class="wrap reveal">
+<h2>Experience</h2>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="skills" style="padding-top:0"><div class="wrap reveal">
+<h2>Toolbox</h2>
+<div class="skills" id="skills-g"></div>
+</div></section>
+
+<section class="band" id="resume" style="background:var(--panel)"><div class="wrap reveal">
+<h2>Resume</h2>
+<p class="lede">A one-page view of my robotics resume. Ask me for the PDF or a version tailored to your role.</p>
+<div class="sheet" id="sheet"></div>
+<p class="note">Want the PDF? Write to yogeshrajasekhar@gmail.com and I will send the version that fits your team.</p>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<div><h2>Let's build robots that understand the world</h2><p>I am looking for full-time roles in robot learning, manipulation and legged robots from 2027, in India, Germany and across Europe. I answer every message.</p><p>Beyond the lab I act in theatre (drama and mime, Inter-IIT Cultural Meet 2024) and play music.</p></div>
+<div class="cbox" id="cbox"></div>
+</div></section>
+<footer>G. R. Yogesh · IIT Madras · Built as a living portfolio</footer>
+
+<script>
+{
+const LINKS={
+  email:"yogeshrajasekhar@gmail.com",
+  github:"https://github.com/YogeshRajasekhar",
+  linkedin:"",
+  jarvis:"https://github.com/YogeshRajasekhar/JARVIS"
+};
+const ic={
+ gh:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+ li:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4V9Z"/></svg>',
+ ml:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+};
+const hl=document.getElementById('hlinks');
+let h=`<a href="${LINKS.github}">${ic.gh}GitHub</a>`;
+if(LINKS.linkedin)h+=`<a href="${LINKS.linkedin}">${ic.li}LinkedIn</a>`;
+h+=`<a href="#contact">${ic.ml}${LINKS.email}</a>`;
+hl.innerHTML=h;
+
+const interests=["Robot learning","Deformable manipulation","Learned world models","Physics-informed ML","Legged and humanoid robots","Reinforcement learning","State estimation","Nonlinear control","SLAM and navigation"];
+document.getElementById('chips').innerHTML=interests.map(t=>`<span class="chip">${t}</span>`).join('');
+
+const svgCloth='<svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--blue)">'+Array.from({length:9},(_,i)=>`<path d="M30 ${20+i*10} Q150 ${10+i*14} 270 ${24+i*9}"/>`).join('')+Array.from({length:11},(_,i)=>`<path d="M${30+i*24} 20 Q${36+i*24} 70 ${34+i*23} ${100}"/>`).join('')+'</g></svg>';
+const svgBall='<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M20 100 Q110 -20 200 80 T290 70" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 5"/><circle cx="200" cy="80" r="11" fill="var(--coral)"/><path d="M193 76a9 9 0 0 1 14 0" stroke="#fff" stroke-width="2" fill="none"/><rect x="12" y="102" width="276" height="4" fill="var(--blue)" opacity=".4"/></svg>';
+const svgLeg='<svg viewBox="0 0 300 120" aria-hidden="true"><g stroke="var(--blue)" stroke-width="5" stroke-linecap="round" fill="none"><rect x="95" y="38" width="110" height="26" rx="10" fill="var(--blue)"/><path d="M110 64 L96 86 L110 106"/><path d="M135 64 L150 86 L138 106"/><path d="M168 64 L156 86 L170 106"/><path d="M193 64 L208 86 L196 106"/></g><path d="M20 108 H280" stroke="var(--coral)" stroke-width="3"/></svg>';
+const feat=[
+ {t:"Energy-based learned cloth dynamics",w:"Master's thesis · INSPIRE Lab, IIT Madras → PEARL Lab, TU Darmstadt (Prof. Georgia Chalvatzaki)",s:svgCloth,
+  l:["Built a SOFA finite-element cloth simulator with node-level controllers, an edge-to-edge fold controller and Coulomb friction to generate training data","Designed a Lagrangian graph neural network: per-bond networks learn potential energy and Rayleigh dissipation, so predicted forces are conservative and energy never increases","Proposed a node-local latent memory that lets a one-hop model capture whole-cloth effects while keeping the energy guarantee"],tags:["GNNs","PyTorch","SOFA","Lagrangian mechanics"]},
+ {t:"Physics-informed spin estimation",w:"Visiting Researcher · HiRO Lab, IISc · Dec 2024 to Jan 2025",s:svgBall,
+  l:["Recursive, physics-informed estimator for the position, velocity and spin of a table-tennis ball, deployed with a Franka arm and YOLO detection","26% lower landing error than an Unscented Kalman Filter baseline","Now extending it toward a journal paper, including a partial-observation setting"],tags:["PINNs","State estimation","Franka","YOLO"]},
+ {t:"Biological priors for quadruped RL",w:"Research project · IIT Madras",s:svgLeg,
+  l:["Encoded gait priors with neural ODEs and a hypernetwork to guide reinforcement learning on a quadruped","Cut exploration by about 80% compared with learning from scratch"],tags:["RL","Neural ODEs","Hypernetworks","MuJoCo"]}
+];
+document.getElementById('feat').innerHTML=feat.map(f=>`<article class="card"><div class="ill">${f.s}</div><h3>${f.t}</h3><div class="where">${f.w}</div><ul>${f.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${f.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></article>`).join('');
+
+const P=[
+ {c:"Learning",t:"Learned cloth dynamics",w:"Master's thesis · 2026 to 2027",s:"Energy-preserving Lagrangian GNN for cloth, trained on SOFA simulations, aimed at bimanual deformable manipulation.",l:["SOFA FE cloth sheet with position, velocity and fold controllers plus friction","Euler-Lagrange accelerations through autograd, energy can only decrease","Latent super-state memory for whole-cloth effects","Builds on earlier work on SDF implicit world models, neural ODEs and RL in SoftGym"],g:["PyTorch","GNN","SOFA","Neural ODE"]},
+ {c:"Learning",t:"Spin estimation for table tennis",w:"HiRO Lab, IISc",s:"Physics-informed network that estimates a spinning ball's full state for robotic interception.",l:["Joint estimate of position, velocity and angular velocity","Franka arm and YOLO-based perception","26% lower landing error than a UKF"],g:["PINN","Kalman filters","Franka"]},
+ {c:"Learning",t:"Bio-priors for quadruped RL",w:"IIT Madras",s:"Neural ODE and hypernetwork priors that make legged RL far more sample efficient.",l:["Biologically inspired gait priors","About 80% less exploration than learning from scratch"],g:["RL","Neural ODE","Quadruped"]},
+ {c:"Hardware",t:"Autonomous museum tour guide robot",w:"iBot Club, CFI IIT Madras · Jul 2023 to Nov 2024",s:"A 5.5 ft robot that guides visitors at India's first robot-guided museum, built for O. P. Jindal Global University.",l:["Navigation lead: LiDAR SLAM with RTAB-Map and Nav2, EKF-fused visual-inertial odometry","Designed the chassis and gear train","Multilingual voice guide with Whisper speech-to-text, GPT-4o, retrieval and Google TTS","Club strategist managing a Rs 9.5 lakh budget and a 10-member team"],g:["ROS2","Nav2","RTAB-Map","EKF","RAG"]},
+ {c:"Hardware",t:"Automated battery handling system",w:"OLA Electric · Internship · May to Jul 2026",s:"Hydraulic lift with a rack-and-pinion lock that moves EV battery packs on the factory floor.",l:["800 kg payload, designed for 8-hour shifts","Fatigue life of 100k cycles, 2.7 mm deflection, 44% pressure margin","CAD, FEA and fatigue analysis end to end"],g:["SolidWorks","Ansys","Fusion360","GD&T"]},
+ {c:"Control",t:"Welding manipulator control",w:"Prof. Anuj Tiwari, IIT Madras",s:"Task-space sliding mode control with barrier-Lyapunov constraints for a welding arm.",l:["Keeps the tool inside safe workspace bounds","Robust to model uncertainty and disturbances"],g:["SMC","Lyapunov","MATLAB"]},
+ {c:"Control",t:"ABB robot calibration for sheet metal forming",w:"Course project, IIT Madras",s:"AprilTag-based kinematic calibration of an ABB arm with Levenberg-Marquardt.",l:["Positioning error down from 17 mm to 5.7 mm","Robot Studio programming for incremental forming"],g:["ABB","Robot Studio","Optimization"]},
+ {c:"Control",t:"Cantilever vibration control",w:"Prof. Srinivasa Devadula · May 2024",s:"Piezoelectric actuation with PID control, modelled in MATLAB and Simulink.",l:["Modal simulation of the beam","Closed-loop damping with a piezo actuator"],g:["PID","Simulink","MATLAB"]},
+ {c:"Hardware",t:"Wearable active glove",w:"Prof. Manish Anand · Nov 2023",s:"Haptic glove with geared actuation that keeps 85% finger mobility.",l:["Geared tendon-style actuation","Designed for comfort and range of motion"],g:["Mechanism design","CAD"]},
+ {c:"Learning",t:"Soft Actor-Critic, continuous and discrete",w:"RL course, IIT Madras",s:"SAC implementations for continuous and discrete control benchmarks.",l:["Entropy-regularised actor-critic","Compared continuous and discrete variants"],g:["RL","PyTorch"]},
+ {c:"AI agents",t:"JARVIS multi-agent assistant",w:"Personal project · 2026",s:"Five LangGraph agents with a supervisor router and graph memory, now heading to Android.",l:["Graph RAG with natural-language-to-Cypher queries","128 automated tests","Asks for approval before sending any message"],g:["LangGraph","Graph RAG","Python"],a:LINKS.jarvis},
+ {c:"AI agents",t:"Robustness of explainable X-ray AI",w:"Prof. Palaniappan Ramu",s:"How stable are Grad-CAM and Grad-SHAP explanations of a chest X-ray classifier?",l:["ResNet18 on NIH Chest X-ray, 0.777 ROC-AUC","Stress-tested saliency under perturbations"],g:["ResNet","Grad-CAM","SHAP"]}
+];
+const cats=["All","Learning","Control","Hardware","AI agents"];
+let cur="All";
+const fEl=document.getElementById('filters'),gEl=document.getElementById('grid');
+function renderF(){fEl.innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('')}
+function renderG(){gEl.innerHTML=P.map((p,i)=>cur==="All"||p.c===cur?`<button type="button" class="pj" data-i="${i}"><span class="k">${p.c}</span><h3>${p.t}</h3><p>${p.s}</p><span class="more">Details</span></button>`:'').join('')}
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderF();renderG();try{localStorage.setItem('pf',cur)}catch(_){} });
+try{const s=localStorage.getItem('pf');if(cats.includes(s))cur=s}catch(_){}
+renderF();renderG();
+const dlg=document.getElementById('dlg');
+gEl.addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)return;const p=P[+b.dataset.i];
+ document.getElementById('dlgK').textContent=p.c;document.getElementById('dlgT').textContent=p.t;document.getElementById('dlgW').textContent=p.w;
+ document.getElementById('dlgL').innerHTML=p.l.map(x=>`<li>${x}</li>`).join('');
+ document.getElementById('dlgTags').innerHTML=p.g.map(x=>`<span class="tag">${x}</span>`).join('');
+ document.getElementById('dlgA').innerHTML=p.a?`<a href="${p.a}">View the code on GitHub</a>`:'';
+ if(dlg.showModal)dlg.showModal();});
+document.getElementById('dlgX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const T=[
+ {w:"Jan to Sep 2027",t:"Master's thesis researcher",o:"PEARL Lab, TU Darmstadt, Germany · Erasmus+ KA171",b:"Upcoming",l:["Learned cloth dynamics and world models for robotic deformable manipulation, supervised by Prof. Georgia Chalvatzaki"]},
+ {w:"May to Jul 2026",t:"Vehicle Engineering Intern",o:"OLA Electric",l:["Designed an automated battery handling system: 800 kg payload, 8-hour operation, 100k fatigue cycles","Hydraulic lift with rack-and-pinion locking; full CAD, FEA and fatigue validation"]},
+ {w:"Dec 2024 to Jan 2025",t:"Visiting Researcher",o:"HiRO Lab, Indian Institute of Science",l:["Physics-informed spin estimation for table tennis on a Franka arm, 26% lower landing error than a UKF"]},
+ {w:"Jul 2023 to Mar 2025",t:"Navigation Lead and Strategist",o:"iBot Club, Centre for Innovation, IIT Madras",l:["Led navigation for a 5.5 ft tour guide robot deployed at India's first robot-guided museum","Managed a Rs 9.5 lakh budget and a 10-member team"]},
+ {w:"2022 to 2027",t:"Dual Degree, B.Tech Mechanical + M.Tech Robotics",o:"Indian Institute of Technology Madras · CGPA 8.24",l:["Field and Service Robotics, Control Systems, Reinforcement Learning, ML for Engineers, Automation in Manufacturing, Linear Algebra"]}
+];
+document.getElementById('tl').innerHTML=T.map(e=>`<div class="ev"><div class="when">${e.w}</div><div class="what"><h3>${e.t}${e.b?`<span class="badge">${e.b}</span>`:''}</h3><div class="org">${e.o}</div><ul>${e.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const S=[["Robotics","ROS2, Nav2, RTAB-Map, Gazebo, MuJoCo, SOFA, Robot Studio, visual odometry"],["Learning","PyTorch, reinforcement learning, GNNs, neural ODEs, PINNs, Hugging Face, LoRA"],["Control and simulation","MATLAB, Simulink, Simscape, sliding mode and Lyapunov design, Kalman filters"],["Mechanical design","SolidWorks, Fusion360, Ansys, CREO, GD&T, FEA and fatigue"],["Software","Python, C/C++, Bash, Linux, Docker, Git, FastAPI, LangGraph"]];
+document.getElementById('skills-g').innerHTML=S.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+document.getElementById('sheet').innerHTML=`
+<h3>G. R. Yogesh</h3><div class="sub">Dual Degree (B.Tech Mechanical + M.Tech Robotics), IIT Madras · yogeshrajasekhar@gmail.com · github.com/YogeshRajasekhar</div>
+<h4>Education</h4>
+<div class="row"><span>Indian Institute of Technology Madras, Dual Degree ME + Robotics, CGPA 8.24/10</span><span>2022 to 2027</span></div>
+<div class="row"><span>TU Darmstadt, Master's thesis at PEARL Lab (Erasmus+ grant)</span><span>2027</span></div>
+<div class="row"><span>CBSE, Maharishi Vidya Mandir: XII 94.2%, X 87.8%</span><span></span></div>
+<h4>Industrial experience</h4>
+<div class="row"><span>OLA Electric, Vehicle Engineering Intern</span><span>May to Jul 2026</span></div>
+<ul><li>Automated battery handling system: 800 kg payload, 8-hr operation, 100k fatigue cycles, 2.7 mm deflection, 44% pressure margin</li><li>Hydraulic lift, rack-and-pinion lock; CAD, FEA and fatigue analysis</li></ul>
+<h4>Intelligent robots</h4>
+<div class="row"><span>Autonomous tour guide robot, iBot CFI (for O. P. Jindal Global University)</span><span>Jul 2023 to Nov 2024</span></div>
+<ul><li>5.5 ft robot for India's first robot-guided museum; chassis and gear train, LiDAR SLAM, EKF-fused VIO, multilingual chatbot</li></ul>
+<div class="row"><span>Master's thesis: learned cloth dynamics, IIT Madras and PEARL Lab</span><span>2026 to 2027</span></div>
+<ul><li>SDF implicit world model, neural ODEs, RL in SoftGym, Lagrangian GNN for energy-consistent cloth dynamics; bimanual deformable manipulation</li></ul>
+<div class="row"><span>Bio-priors for quadruped RL</span><span></span></div>
+<ul><li>Neural ODE and hypernetwork priors, about 80% less exploration</li></ul>
+<h4>Robotic manipulators</h4>
+<div class="row"><span>PINN spin estimation, HiRO Lab, IISc</span><span>Dec 2024 to Jan 2025</span></div>
+<ul><li>Franka arm and YOLO perception; 26% lower landing error than UKF</li></ul>
+<div class="row"><span>Welding manipulator: task-space SMC with barrier-Lyapunov (Prof. Anuj Tiwari)</span><span></span></div>
+<div class="row"><span>Sheet metal forming with ABB: AprilTag kinematic calibration, 17 mm to 5.7 mm (Levenberg-Marquardt)</span><span></span></div>
+<div class="row"><span>Soft Actor-Critic for continuous and discrete control</span><span></span></div>
+<h4>Positions of responsibility</h4>
+<ul><li>Strategist and Navigation Lead, iBot Club, CFI (Apr 2024 to Mar 2025): Rs 9.5L budget, 10-member team</li><li>Drama and mime, Inter-IIT Cultural Meet 2024</li></ul>
+<h4>Skills</h4>
+<ul><li>Python, C/C++, MATLAB, Bash · ROS2, Nav2, RTAB-Map, Gazebo, MuJoCo, Simulink · PyTorch, Docker, Linux · SolidWorks, Fusion360, Ansys, CREO, LaTeX</li><li>Certifications: Robo-AI; Applied Gen-AI and NLP</li></ul>`;
+
+const cb=document.getElementById('cbox');
+let c=`<button type="button" id="cpy">Email<small id="cpyS">${LINKS.email} · tap to copy</small></button>`;
+c+=`<a href="${LINKS.github}">GitHub<small>github.com/YogeshRajasekhar</small></a>`;
+if(LINKS.linkedin)c+=`<a href="${LINKS.linkedin}">LinkedIn<small>${LINKS.linkedin.replace('https://www.','')}</small></a>`;
+c+=`<a href="#resume">Resume<small>Read it on this page</small></a>`;
+cb.innerHTML=c;
+document.getElementById('cpy').addEventListener('click',async()=>{const s=document.getElementById('cpyS');try{await navigator.clipboard.writeText(LINKS.email);s.textContent='Copied '+LINKS.email}catch(_){s.textContent=LINKS.email}});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* cloth: verlet mass-spring sheet */
+const cv=document.getElementById('cloth'),box=document.getElementById('clothBox'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,pts=[],cons=[],NX=22,NY=13,drag=null,mouse={x:0,y:0},t=0;
+function build(){const r=box.getBoundingClientRect();W=r.width;H=r.height;const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const sp=Math.min((W*0.8)/(NX-1),(H*0.62)/(NY-1)),ox=(W-sp*(NX-1))/2,oy=H*0.12;pts=[];cons=[];
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const x=ox+i*sp,y=oy+j*sp*0.9;pts.push({x,y,px:x,py:y,pin:j===0&&(i%3===0||i===NX-1)})}
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*NX+i;if(i<NX-1)cons.push([k,k+1,sp]);if(j<NY-1)cons.push([k,k+NX,sp*0.9])}}
+function step(){t+=0.016;for(const p of pts){if(p.pin)continue;const vx=(p.x-p.px)*0.985,vy=(p.y-p.py)*0.985;p.px=p.x;p.py=p.y;p.x+=vx+Math.sin(t*1.3+p.y*0.02)*0.06;p.y+=vy+0.35}
+ if(drag){drag.x=mouse.x;drag.y=mouse.y}
+ for(let n=0;n<4;n++)for(const[a,b,l]of cons){const A=pts[a],B=pts[b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,f=(d-l)/d*0.5;
+  if(!A.pin&&A!==drag){A.x+=dx*f;A.y+=dy*f}if(!B.pin&&B!==drag){B.x-=dx*f;B.y-=dy*f}}
+ for(const p of pts){if(p.y>H-6)p.y=H-6}}
+function draw(){ctx.clearRect(0,0,W,H);ctx.lineWidth=1.1;
+ for(const[a,b]of cons){const A=pts[a],B=pts[b],s=Math.min(1,Math.abs(Math.hypot(B.x-A.x,B.y-A.y)-0)/40);ctx.strokeStyle=`rgba(123,147,255,${0.35+0.5*s})`;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke()}
+ for(const p of pts){if(p.pin){ctx.fillStyle='#ff7a59';ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill()}}
+ if(drag){ctx.fillStyle='#ff7a59';ctx.beginPath();ctx.arc(drag.x,drag.y,7,0,7);ctx.fill()}}
+function loop(){step();draw();if(!reduce||drag)requestAnimationFrame(loop)}
+function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+box.addEventListener('pointerdown',e=>{mouse=pos(e);let best=null,bd=1e9;for(const p of pts){const d=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(d<bd&&!p.pin){bd=d;best=p}}if(bd<60){drag=best;box.setPointerCapture(e.pointerId);box.style.cursor='grabbing';if(reduce)loop()}});
+box.addEventListener('pointermove',e=>{mouse=pos(e)});
+const up=()=>{drag=null;box.style.cursor='grab'};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+const ro=new ResizeObserver(()=>{build();if(reduce){for(let i=0;i<200;i++)step();draw()}});ro.observe(box);
+build();if(reduce){for(let i=0;i<200;i++)step();draw()}else loop();
+}
+</script>
+</body>
+</html>
